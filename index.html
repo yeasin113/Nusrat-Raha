@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eid Greeting for Nusrat Raha</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #020617 0%, #020617 40%, #000 100%);
+      color: #e5e7eb;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #e5e7eb55, transparent),
+        radial-gradient(2px 2px at 200px 120px, #e5e7eb55, transparent),
+        radial-gradient(2px 2px at 400px 80px, #e5e7eb66, transparent),
+        radial-gradient(2px 2px at 600px 200px, #e5e7eb55, transparent),
+        radial-gradient(2px 2px at 800px 160px, #e5e7eb66, transparent);
+      opacity: 0.6;
+      animation: twinkle 6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; transform: scale(1); }
+      to { opacity: 0.8; transform: scale(1.03); }
+    }
+
+    .card {
+      position: relative;
+      width: 90%;
+      max-width: 520px;
+      padding: 32px 32px 28px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, #020617, #020617f2);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      overflow: hidden;
+      animation: cardIn 0.9s ease-out forwards;
+      transform-origin: center;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .moon {
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 25%;
+      max-width: 150px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #facc15, #eab308, #a16207);
+      box-shadow:
+        0 0 40px rgba(250, 204, 21, 0.7),
+        0 0 80px rgba(250, 204, 21, 0.45);
+      overflow: hidden;
+      animation: moonFloat 5s ease-in-out infinite alternate;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      inset: 20% 15% 10% 50%;
+      border-radius: 50%;
+      background: #020617;
+    }
+
+    @keyframes moonFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(10px); }
+    }
+
+    h1 {
+      font-size: clamp(22px, 4vw, 28px);
+      margin-bottom: 6px;
+      color: #fbbf24;
+      letter-spacing: 0.1em;
+    }
+
+    h2 {
+      font-size: clamp(15px, 3vw, 18px);
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .sub-text {
+      font-size: clamp(12px, 2.5vw, 14px);
+      margin-bottom: 22px;
+      color: #9ca3af;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: clamp(12px, 3vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+      min-width: 80px;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ecfdf5;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.45);
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #e5e7eb;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    #message {
+      min-height: 140px;
+      margin-top: 8px;
+      font-size: clamp(14px, 3vw, 16px);
+      line-height: 1.7;
+      white-space: pre-line;
+      text-align: left;
+      color: #e5e7eb;
+      word-break: break-word;
+    }
+
+    .from-tag {
+      margin-top: 18px;
+      font-size: clamp(10px, 2.5vw, 12px);
+      color: #9ca3af;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 2.4s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .typing {
+      border-right: 1px solid #e5e7eb;
+      white-space: pre-wrap;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 16px 20px;
+      }
+      h1 {
+        margin-bottom: 4px;
+      }
+      h2 {
+        margin-bottom: 4px;
+      }
+      .buttons {
+        gap: 8px;
+      }
+      #message {
+        min-height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="card">
+    <div class="moon"></div>
+
+    <h1>ঈদ মোবারক</h1>
+    <h2>Do you open this file?</h2>
+    <p class="sub-text">Click any option to reveal your personalized Eid message.</p>
+
+    <div class="buttons">
+      <button class="yes-btn" onclick="showWish()">Yes</button>
+      <button class="no-btn" onclick="showWish()">No</button>
+    </div>
+
+    <div id="message"></div>
+    <div class="from-tag">A personal Eid Gift for Nusrat Raha <br> <br>Developer by YEASIN ARAFAT</div>
+  </div>
+
+  <script>
+    const fullText =
+`প্রিয় নুসরাত রাহা,
+ঈদ মোবারক!
+
+আল্লাহ্‌ তোমার জীবনটা সবসময় সুখ, শান্তি আর ভালোবাসায় ভরিয়ে দিক। তোমার সব স্বপ্ন যেন একে একে পূর্ণ হয়, আর তুমি সবসময় সুস্থ,হাসিখুশি থাকো। অনেক অনেক ভালোবাসা আর দোয়া তোমার জন্য। ঈদের আগাম শুভেচ্ছা রইলো। ‍অল্প দিনের পরিচয়েই তুমি আমার Best Friend হয়েছো। তুমি সারাজীবন আমার Best Friend হয়েই আমার পাশে থেকো।
+
+আর হ্যাঁ, ঈদের দিন একটা সুন্দর ছবি দিতে ভূলে যেও না। 🌙
+
+              EID MUBARIK`;
+
+    let typing = false;
+
+    function typeText(element, text, speed) {
+      element.classList.add('typing');
+      element.textContent = '';
+      let index = 0;
+
+      const interval = setInterval(() => {
+        element.textContent += text.charAt(index);
+        index++;
+        if (index >= text.length) {
+          clearInterval(interval);
+          element.classList.remove('typing');
+          element.style.borderRight = 'none';
+          typing = false;
+        }
+      }, speed);
+    }
+
+    function showWish() {
+      if (typing) return;
+      const messageEl = document.getElementById('message');
+      typing = true;
+      typeText(messageEl, fullText, 35);
+    }
+  </script>
+</body>
+</html>
